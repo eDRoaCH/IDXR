@@ -4,11 +4,12 @@ from datetime import datetime
 
 class File:
 
-    def __init__(self, path, root):
+    def __init__(self, path, root, collection_uuid):
         if path.is_file():
             self.path = path
             self.root = root
             self.extension = self.path.suffix
+            self.collection_uuid = collection_uuid
             self.compute_relative_posix()
             self.compute_hash() #this should be deferred once the database is up and likely only called if matching filename/modification time not found
             self.compute_stats()
@@ -41,8 +42,14 @@ class File:
     
     def compute_stats(self):
         stat = self.path.stat()
-        self.last_modification_time = datetime.fromtimestamp(stat.st_mtime)
+        self.last_modification_time = stat.st_mtime
         self.size_bytes = stat.st_size
+
+    def get_h_datetime(self):
+        return datetime.fromtimestamp(self.last_modification_time)
+    
+    def get_h_size(self):
+        return self.human_size(self.size_bytes)
 
     @staticmethod
     def human_size(size_bytes):

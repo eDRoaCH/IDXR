@@ -1,5 +1,4 @@
 *.db
-*.toml
 .python-version
 tests/
 src/
