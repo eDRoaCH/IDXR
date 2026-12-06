@@ -8,7 +8,7 @@ class File:
         if path.is_file():
             self.path = path
             self.root = root
-            self.extension = self.path.suffix
+            self.extension = self.path.suffix.lstrip(".").lower()
             self.collection_uuid = collection_uuid
             self.compute_relative_posix()
             self.compute_hash() #this should be deferred once the database is up and likely only called if matching filename/modification time not found

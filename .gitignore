@@ -1,6 +1,6 @@
 *.db
 .python-version
-tests/
+tests/test_files
 src/
 
 #### Defaults ####

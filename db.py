@@ -37,7 +37,7 @@ class Db:
                 );
                 """
             ) 
-    
+    fs
     def close(self):
         self.conn.close()
 
@@ -63,6 +63,7 @@ class Db:
         return result is not None
 
     def add_file(self, file):
+        # TODO: move duplicate prevention inline or make this private and give a new interface
         last_seen = time.time()
         cursor = self.conn.cursor()
         query = """INSERT INTO files (
